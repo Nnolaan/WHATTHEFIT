@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>WHATTHEFIT</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barrio&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --background-color:#1a1a1a; --text-color:#f0f0f0; --card-background:#2c2c2c;
+        --feature-background:#333333; --input-background:#444; --border-color:#555;
+        --primary-accent-color:#c90000; --primary-accent-hover:#e00000;
+      }
+      [data-theme="light"]{
+        --background-color:#f0f2f5; --text-color:#1c1e21; --card-background:#fff;
+        --feature-background:#fdfdfd; --input-background:#e4e6eb; --border-color:#ced0d4;
+      }
+      body{font-family:"Funnel Display",sans-serif;background:var(--background-color);color:var(--text-color);
+        margin:0;padding:20px;transition:.3s}
+      .container{max-width:800px;margin:auto;background:var(--card-background);padding:30px;border-radius:15px}
+      h1{text-align:center;color:var(--primary-accent-color);font-family:"Barrio",system-ui;font-size:80px;transition:.3s}
+      h2{text-align:center;color:var(--primary-accent-color);transition:.3s}
+      .theme-switcher{display:flex;justify-content:center;align-items:center;gap:15px;margin-bottom:30px;
+        background:var(--feature-background);padding:10px;border-radius:10px}
+      .theme-button{padding:8px 12px;border:1px solid var(--border-color);background:var(--input-background);
+        color:var(--text-color);border-radius:8px;cursor:pointer;font-family:"Funnel Display",sans-serif}
+      .color-input-wrapper{display:flex;align-items:center;gap:10px}
+      input[type="color"]{appearance:none;width:30px;height:30px;border:none;background:none;cursor:pointer;padding:0}
+      input[type="color"]::-webkit-color-swatch-wrapper{padding:0}
+      input[type="color"]::-webkit-color-swatch{border:1px solid var(--border-color);border-radius:50%}
+      .feature{background:var(--feature-background);padding:20px;margin-bottom:20px;border-radius:10px}
+      label{display:block;margin-bottom:8px;font-weight:bold}
+      select,.checkbox-group,input[type="range"]{width:100%;padding:10px;margin-bottom:15px;border-radius:8px;
+        border:1px solid var(--border-color);background:var(--input-background);color:var(--text-color);box-sizing:border-box}
+      .color-picker-container{display:flex;align-items:center;gap:10px;background:var(--input-background);
+        padding:5px 10px;border-radius:8px;margin-bottom:15px;border:1px solid var(--border-color)}
+      #color-preview{width:25px;height:25px;border-radius:50%;border:1px solid var(--border-color);background:#c90000}
+      .checkbox-container{background:var(--input-background);padding:10px;border-radius:8px;margin-bottom:15px;
+        border:1px solid var(--border-color)}
+      .checkbox-group{display:flex;flex-wrap:wrap;gap:15px}
+      .checkbox-group label{font-weight:normal;display:flex;align-items:center;gap:5px}
+      .toggle-switch-container{display:flex;align-items:center;justify-content:space-between;background:var(--input-background);
+        padding:10px;border-radius:8px;margin-bottom:15px;border:1px solid var(--border-color)}
+      .toggle-switch{position:relative;display:inline-block;width:50px;height:25px}
+      .toggle-switch input{opacity:0;width:0;height:0}
+      .slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#ccc;transition:.4s;border-radius:25px}
+      .slider:before{position:absolute;content:"";height:21px;width:21px;left:2px;bottom:2px;background:#fff;transition:.4s;border-radius:50%}
+      input:checked + .slider{background:var(--primary-accent-color)}
+      input:focus + .slider{box-shadow:0 0 1px var(--primary-accent-color)}
+      input:checked + .slider:before{transform:translateX(25px)}
+      button{padding:12px 20px;border:none;border-radius:8px;cursor:pointer;background:var(--primary-accent-color);
+        color:#fff;font-size:16px;font-family:"Funnel Display",sans-serif;font-weight:bold;margin-right:10px;transition:.3s}
+      button:hover:not(:disabled){background:var(--primary-accent-hover);box-shadow:0 0 15px var(--primary-accent-hover),0 0 25px var(--primary-accent-hover)}
+      button:disabled{background:#555;cursor:not-allowed;opacity:.7}
+      .output{margin-top:20px;padding:15px;background:var(--background-color);border-radius:8px;white-space:pre-wrap;
+        border:1px solid var(--border-color);min-height:50px;line-height:1.6}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>WHATTHEFIT</h1>
+
+      <div class="theme-switcher">
+        <span>Theme:</span>
+        <button id="light-mode-btn" class="theme-button">Light</button>
+        <button id="dark-mode-btn" class="theme-button">Dark</button>
+        <div class="color-input-wrapper">
+          <span>Color:</span>
+          <input type="color" id="accent-color-picker" value="#c90000">
+        </div>
+      </div>
+
+      <!-- FEATURE 1: Fashion Concept Ideator -->
+      <div id="feature1" class="feature">
+        <h2>Fashion Concept</h2>
+        <label for="style1">Style</label>
+        <select id="style1">
+          <option>Minimalist</option><option>Casual</option><option>Sporty</option><option>Gothic</option>
+          <option>Classic</option><option>Punk</option><option>Futuristic</option><option>Y2K</option>
+          <option>Formal</option><option>Vintage</option><option>Streetwear</option><option>Bohemia</option>
+          <option>Feminine</option><option>Sexy</option>
+        </select>
+
+        <label>Garment Type</label>
+        <div class="checkbox-container">
+          <div class="checkbox-group" id="garmentType">
+            <label><input type="checkbox" value="Blazer"> Blazer</label>
+            <label><input type="checkbox" value="Dress"> Dress</label>
+            <label><input type="checkbox" value="Skirt"> Skirt</label>
+            <label><input type="checkbox" value="Trousers"> Trousers</label>
+            <label><input type="checkbox" value="Jumpsuit"> Jumpsuit</label>
+            <label><input type="checkbox" value="Hoodie"> Hoodie</label>
+            <label><input type="checkbox" value="Coat"> Coat</label>
+            <label><input type="checkbox" value="Top"> Top</label>
+            <label><input type="checkbox" value="Gown"> Gown</label>
+            <label><input type="checkbox" value="Set"> Set</label>
+          </div>
+        </div>
+
+        <div class="toggle-switch-container">
+          <span>Accessories</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="accessories1"><span class="slider"></span>
+          </label>
+        </div>
+
+        <label for="color">Color</label>
+        <div class="color-picker-container">
+          <input type="color" id="color" value="#c90000">
+          <span id="color-preview"></span>
+        </div>
+
+        <label for="climate">Climate</label>
+        <select id="climate">
+          <option>Hot / Humid</option><option>Mild</option><option>Cool / Cold</option>
+          <option>Rain</option><option>Don’t mind, as long as the fit is cool</option>
+        </select>
+
+        <div class="toggle-switch-container">
+          <span>Sustainability Priority</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="sustainability1"><span class="slider"></span>
+          </label>
+        </div>
+
+        <button id="generate1">Generate</button>
+        <button id="copy1">Copy</button>
+        <button id="export1">Export (.txt)</button>
+
+        <div id="output1" class="output"></div>
+      </div>
+
+      <!-- FEATURE 2: Your Daily Outfits -->
+      <div id="feature2" class="feature">
+        <h2>Your Daily Outfits</h2>
+        <label for="style2">Style</label>
+        <select id="style2">
+          <option>Minimalist</option><option>Casual</option><option>Sporty</option><option>Gothic</option>
+          <option>Classic</option><option>Punk</option><option>Futuristic</option><option>Y2K</option>
+          <option>Formal</option><option>Vintage</option><option>Streetwear</option><option>Bohemia</option>
+          <option>Feminine</option><option>Sexy</option>
+        </select>
+
+        <div class="toggle-switch-container">
+          <span>Accessories</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="accessories2"><span class="slider"></span>
+          </label>
+        </div>
+
+        <label for="bodyShape">Body Shape</label>
+        <select id="bodyShape">
+          <option>Hourglass</option><option>Apple</option><option>Pear (Triangle)</option>
+          <option>Rectangle (Straight)</option><option>Inverted Triangle</option>
+        </select>
+
+        <label for="occasion">Occasion</label>
+        <select id="occasion">
+          <option>Casual</option><option>Formal</option><option>Performance</option><option>Editorial</option>
+        </select>
+
+        <label for="budget">Budget</label>
+        <input type="range" id="budget" min="1" max="3" value="2">
+
+        <div class="toggle-switch-container">
+          <span>Sustainability Priority</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="sustainability2"><span class="slider"></span>
+          </label>
+        </div>
+
+        <button id="generate2">Generate</button>
+        <button id="copy2">Copy</button>
+        <button id="export2">Export (.txt)</button>
+
+        <div id="output2" class="output"></div>
+      </div>
+    </div>
+
+    <script type="module">
+      const modelName = "gemini-2.5-flash"; // keep model name here
+
+      function cleanApiResponse(text) {
+        return text
+          .replace(/^###? /gm, '')
+          .replace(/^##? /gm, '')
+          .replace(/^#? /gm, '')
+          .replace(/^\* /gm, '')
+          .replace(/^- /gm, '')
+          .replace(/\*\*(.*?)\*\*/g, '$1')
+          .trim();
+      }
+
+      async function callProxy(prompt, outputEl, btnEl) {
+        outputEl.textContent = 'Generating...';
+        btnEl.disabled = true; btnEl.textContent = 'Generating...';
+        try {
+          const r = await fetch('/api/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt, model: modelName })
+          });
+          const data = await r.json();
+          if (!r.ok) throw new Error(data?.error || 'API error');
+          const text = data?.text || 'No content generated.';
+          outputEl.textContent = cleanApiResponse(text);
+        } catch (e) {
+          outputEl.textContent = `Error: ${e.message}`;
+        } finally {
+          btnEl.disabled = false; btnEl.textContent = 'Generate';
+        }
+      }
+
+      // Feature 1
+      document.getElementById('generate1').addEventListener('click', (ev) => {
+        const style = document.getElementById('style1').value;
+        const garmentTypes = Array.from(document.querySelectorAll('#garmentType input:checked'))
+          .map(el => el.value).join(', ');
+        const accessories = document.getElementById('accessories1').checked ? 'Yes' : 'No';
+        const color = document.getElementById('color').value;
+        const climate = document.getElementById('climate').value;
+        const sustainability = document.getElementById('sustainability1').checked ? 'Prefer eco' : 'No preference';
+        const outputElement = document.getElementById('output1');
+
+        const prompt = `
+Tone: professional, insightful, sophisticated. Generate a detailed fashion concept.
+
+Inputs:
+- Style: ${style}
+- Garment Type(s): ${garmentTypes || 'Not specified'}
+- Accessories: ${accessories}
+- Main Color: ${color}
+- Climate: ${climate}
+- Sustainability: ${sustainability}
+
+Output:
+- Concept (1–2 sentences) with palette + texture cues.
+- Fabric Shortlist (3–5): why fit, pros/cons, weight, drape, stretch, breathability, climate fit, care, cost tier, eco note.
+- Construction Notes: seams, closures, interfacing, finishing.
+- Accessory/Material Tips: linings, trims, hardware.
+- Warnings (contextual).
+        `;
+        callProxy(prompt, outputElement, ev.currentTarget);
+      });
+
+      // Feature 2
+      document.getElementById('generate2').addEventListener('click', (ev) => {
+        const style = document.getElementById('style2').value;
+        const accessories = document.getElementById('accessories2').checked ? 'Yes' : 'No';
+        const bodyShape = document.getElementById('bodyShape').value;
+        const occasion = document.getElementById('occasion').value;
+        const budgetValue = document.getElementById('budget').value;
+        const budget = budgetValue === '1' ? 'Low' : budgetValue === '2' ? 'Mid' : 'High';
+        const sustainability = document.getElementById('sustainability2').checked ? 'Prefer eco' : 'No preference';
+        const outputElement = document.getElementById('output2');
+
+        const prompt = `
+Act as a friendly stylist. Give clear outfit advice (avoid heavy jargon).
+
+Inputs:
+- Style: ${style}
+- Accessories: ${accessories}
+- Body Shape: ${bodyShape}
+- Occasion: ${occasion}
+- Budget: ${budget}
+- Sustainability: ${sustainability}
+
+Output:
+- Concept (1–2 sentences).
+- Fabric Shortlist (3–5): why fit, pros/cons, climate feel, care, cost tier, eco notes.
+- Construction Notes: simple stitching/closures/layering tips.
+- Accessory & Material Tips: shoes, bags, jewelry.
+- Warnings: practical alerts (e.g., suede + rain don’t mix).
+        `;
+        callProxy(prompt, outputElement, ev.currentTarget);
+      });
+
+      // Copy & Export
+      ['1','2'].forEach(id => {
+        document.getElementById(`copy${id}`).addEventListener('click', () => {
+          const t = document.getElementById(`output${id}`).textContent;
+          navigator.clipboard.writeText(t).then(() => alert('Copied to clipboard!'));
+        });
+        document.getElementById(`export${id}`).addEventListener('click', () => {
+          const t = document.getElementById(`output${id}`).textContent;
+          const blob = new Blob([t], { type: 'text/plain' });
+          const a = document.createElement('a');
+          a.download = id === '1' ? 'fashion_concept.txt' : 'daily_outfit.txt';
+          a.href = URL.createObjectURL(blob); a.click(); URL.revokeObjectURL(a.href);
+        });
+      });
+
+      // Color preview
+      const colorInput = document.getElementById('color');
+      const colorPreview = document.getElementById('color-preview');
+      function updateColorPreview(){ colorPreview.style.backgroundColor = colorInput.value; }
+      colorInput.addEventListener('input', updateColorPreview); updateColorPreview();
+
+      // Theme engine
+      const docEl = document.documentElement;
+      function setTheme(t){ docEl.setAttribute('data-theme', t); localStorage.setItem('whatthefit_theme', t); }
+      function setAccentColor(c){
+        docEl.style.setProperty('--primary-accent-color', c);
+        docEl.style.setProperty('--primary-accent-hover', c + 'e0');
+        localStorage.setItem('whatthefit_accent', c);
+      }
+      document.getElementById('light-mode-btn').addEventListener('click', ()=>setTheme('light'));
+      document.getElementById('dark-mode-btn').addEventListener('click', ()=>setTheme('dark'));
+      const accentPicker = document.getElementById('accent-color-picker');
+      accentPicker.addEventListener('input', (e)=>setAccentColor(e.target.value));
+
+      const savedTheme = localStorage.getItem('whatthefit_theme') || 'dark';
+      const savedAccent = localStorage.getItem('whatthefit_accent') || '#c90000';
+      setTheme(savedTheme); setAccentColor(savedAccent); accentPicker.value = savedAccent;
+    </script>
+  </body>
+</html>
